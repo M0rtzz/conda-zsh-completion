@@ -433,9 +433,10 @@ __conda_commands(){
         create:'Create a new conda environment from a list of specified packages.'
         list:'List linked packages in a conda environment.'
         remove:'Remove a list of packages from a specified conda environment.'
-        uninstall:'Alias for conda remove'
-        activate:'Activate an environment; alias for source activate'
-        deactivate:'Deactivate an environment; alias for source deactivate'
+        uninstall:'Alias for conda remove.'
+        activate:'Activate an environment; alias for source activate.'
+        deactivate:'Deactivate an environment; alias for source deactivate.'
+        rename:'Rename an existing conda environment.'
     )
     help=(
         help:'Displays a list of available conda commands and their help strings.'
@@ -775,6 +776,12 @@ case $state in
     (deactivate)
             _arguments -C $help_opts \
                     ;;
+    (rename)
+            _arguments -C $help_opts \
+                          $env_opts \
+                          ':new_environment_name:'
+    ;;
+
     esac
     ;;
 esac
